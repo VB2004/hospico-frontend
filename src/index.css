@@ -1,10 +1,5 @@
 @import "tailwindcss";
 
-:root {
-  --bg: #0b1020;
-  --card: #121931;
-}
-
 html,
 body,
 #root {
@@ -12,6 +7,29 @@ body,
 }
 
 body {
-  background: var(--bg);
-  color: #e5e7eb;
+  background: #f9fafb;
+  color: #111827;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+/* Smooth transitions for mobile interactions */
+* {
+  transition-property: color, background-color, border-color, box-shadow;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Responsive image sizing */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Focus styles for accessibility */
+*:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
 }

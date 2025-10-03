@@ -1,15 +1,16 @@
 import "./App.css";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Navbar from "./components/Navbar";
 import Dashboard from "./pages/Dashboard";
+import FindHospitals from "./pages/FindHospitals";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen">
+      <div className="h-screen overflow-y-auto">
         <Navbar />
         <Routes>
           <Route path="/login" element={<Login />} />
@@ -22,7 +23,17 @@ function App() {
               </ProtectedRoute>
             }
           />
-          <Route path="*" element={<Navigate to="/login" replace />} />
+          <Route
+            path="/find-hospitals"
+            element={
+              <ProtectedRoute>
+                <FindHospitals />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="/hospitals" element={<FindHospitals />} />
+          <Route path="/emergency" element={<Dashboard />} />
+          <Route path="/" element={<Dashboard />} />
         </Routes>
       </div>
     </BrowserRouter>

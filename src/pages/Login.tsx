@@ -14,40 +14,48 @@ const Login = () => {
   };
 
   return (
-    <div className="grid place-items-center min-h-[calc(100vh-64px)] px-4">
-      <form
-        onSubmit={onSubmit}
-        className="w-full max-w-sm bg-[var(--card)] rounded-lg p-6 shadow border border-slate-800"
-      >
-        <h1 className="text-2xl font-semibold mb-4">Login</h1>
-        <div className="space-y-3">
-          <input
-            className="w-full px-3 py-2 rounded bg-slate-900 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-          <input
-            className="w-full px-3 py-2 rounded bg-slate-900 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            placeholder="Password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          <button
-            className="w-full px-3 py-2 rounded bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60"
-            disabled={!email || !password}
-          >
+    <div className="min-h-[calc(100vh-64px)] flex items-center justify-center px-4 py-8 sm:py-12">
+      <div className="w-full max-w-sm sm:max-w-md lg:max-w-lg">
+        <form
+          onSubmit={onSubmit}
+          className="w-full bg-white rounded-lg p-4 sm:p-6 lg:p-8 shadow-lg border border-gray-200"
+        >
+          <h1 className="text-xl sm:text-2xl lg:text-3xl font-semibold mb-4 sm:mb-6 text-gray-900">
             Login
-          </button>
-          <p className="text-sm text-slate-400">
-            No account?{" "}
-            <Link className="text-indigo-400" to="/signup">
-              Sign up
-            </Link>
-          </p>
-        </div>
-      </form>
+          </h1>
+          <div className="space-y-3 sm:space-y-4">
+            <input
+              className="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-500"
+              placeholder="Email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+            <input
+              className="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-500"
+              placeholder="Password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <button
+              className="w-full px-4 py-2 sm:py-3 rounded-md bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium transition-colors text-sm sm:text-base"
+              disabled={!email || !password}
+            >
+              Login
+            </button>
+            <p className="text-xs sm:text-sm text-gray-600 text-center">
+              No account?{" "}
+              <Link
+                className="text-blue-600 hover:text-blue-700 font-medium"
+                to="/signup"
+              >
+                Sign up
+              </Link>
+            </p>
+          </div>
+        </form>
+      </div>
     </div>
   );
 };
