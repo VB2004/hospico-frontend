@@ -6,8 +6,23 @@ import Navbar from "./components/Navbar";
 import Dashboard from "./pages/Dashboard";
 import FindHospitals from "./pages/FindHospitals";
 import ProtectedRoute from "./components/ProtectedRoute";
+import { useSelector } from "react-redux";
+import type { RootState } from "./store/store";
+import { useAuthInitializer } from "./hooks/useAuthInitializer";
+import FullScreenLoader from "./components/FullScreenLoader";
 
 function App() {
+  useAuthInitializer();
+
+  const {
+    initialized,
+    // isAuthenticated
+  } = useSelector((s: RootState) => s.auth);
+
+  if (!initialized) {
+    return <FullScreenLoader />;
+  }
+
   return (
     <BrowserRouter>
       <div className="h-screen overflow-y-auto">

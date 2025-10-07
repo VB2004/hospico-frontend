@@ -56,6 +56,19 @@ export const signup = createAsyncThunk<AuthResponse, SignupPayload>(
   }
 );
 
+export const fetchMe = createAsyncThunk<AuthUser>(
+  "api/v1/auth/me",
+  async (_, { rejectWithValue }) => {
+    try {
+      // This endpoint checks JWT validity from cookie
+      const result = await apiRequest<AuthUser>("api/v1/auth/me", "GET");
+      return result;
+    } catch (err) {
+      return rejectWithValue((err as Error).message);
+    }
+  }
+);
+
 const initialState: AuthState = {
   user: null,
   status: "idle",
@@ -77,6 +90,7 @@ const authSlice = createSlice({
     builder
       .addCase(login.pending, (state) => {
         state.status = "loading";
+        state.initialized = false;
         state.error = null;
       })
       .addCase(
@@ -85,6 +99,7 @@ const authSlice = createSlice({
           state.status = "succeeded";
           state.user = action.payload.user;
           state.isAuthenticated = true;
+          state.initialized = true;
         }
       )
       .addCase(login.rejected, (state, action) => {
@@ -92,6 +107,7 @@ const authSlice = createSlice({
         state.error =
           (action.payload as string) ?? action.error.message ?? "Login failed";
         state.isAuthenticated = false;
+        state.initialized = true;
       });
 
     // SIGNUP
@@ -99,6 +115,7 @@ const authSlice = createSlice({
       .addCase(signup.pending, (state) => {
         state.status = "loading";
         state.error = null;
+        state.initialized = false;
       })
       .addCase(
         signup.fulfilled,
@@ -106,6 +123,7 @@ const authSlice = createSlice({
           state.status = "succeeded";
           state.user = action.payload.user;
           state.isAuthenticated = true;
+          state.initialized = true;
         }
       )
       .addCase(signup.rejected, (state, action) => {
@@ -113,27 +131,28 @@ const authSlice = createSlice({
         state.error =
           (action.payload as string) ?? action.error.message ?? "Signup failed";
         state.isAuthenticated = false;
+        state.initialized = true;
       });
 
     // FETCH ME
-    // builder
-    //   .addCase(fetchMe.pending, (state) => {
-    //     state.status = "loading";
-    //   })
-    //   .addCase(fetchMe.fulfilled, (state, action: PayloadAction<AuthUser>) => {
-    //     state.status = "succeeded";
-    //     state.user = action.payload;
-    //     state.isAuthenticated = true;
-    //     state.initialized = true;
-    //   })
-    //   .addCase(fetchMe.rejected, (state, action) => {
-    //     state.status = "failed";
-    //     state.user = null;
-    //     state.isAuthenticated = false;
-    //     state.initialized = true;
-    //     state.error =
-    //       (action.payload as string) ?? "Failed to fetch user session";
-    //   });
+    builder
+      .addCase(fetchMe.pending, (state) => {
+        state.status = "loading";
+      })
+      .addCase(fetchMe.fulfilled, (state, action: PayloadAction<AuthUser>) => {
+        state.status = "succeeded";
+        state.user = action.payload;
+        state.isAuthenticated = true;
+        state.initialized = true;
+      })
+      .addCase(fetchMe.rejected, (state, action) => {
+        state.status = "failed";
+        state.user = null;
+        state.isAuthenticated = false;
+        state.initialized = true;
+        state.error =
+          (action.payload as string) ?? "Failed to fetch user session";
+      });
 
     // // LOGOUT
     // builder
