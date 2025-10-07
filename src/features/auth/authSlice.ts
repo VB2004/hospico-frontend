@@ -12,43 +12,29 @@ export type AuthUser = {
 
 export type AuthState = {
   user: AuthUser | null;
-  token: string | null;
   status: "idle" | "loading" | "succeeded" | "failed";
   error: string | null;
+  isAuthenticated: boolean;
+  initialized: boolean;
 };
 
 type Credentials = { email: string; password: string };
 type SignupPayload = { email: string; password: string; name?: string };
 type AuthResponse = { user: AuthUser; token: string };
 
-const TOKEN_STORAGE_KEY = "auth_token";
-
-function loadTokenFromStorage(): string | null {
-  try {
-    return localStorage.getItem(TOKEN_STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function saveTokenToStorage(token: string | null): void {
-  try {
-    if (token) localStorage.setItem(TOKEN_STORAGE_KEY, token);
-    else localStorage.removeItem(TOKEN_STORAGE_KEY);
-  } catch {
-    // ignore
-  }
-}
-
 export const login = createAsyncThunk<AuthResponse, Credentials>(
   "api/v1/auth/login",
   async (body, { rejectWithValue }) => {
     try {
-      return await apiRequest<AuthResponse, Credentials>(
+      const result = await apiRequest<AuthResponse, Credentials>(
         "api/v1/auth/login",
         "POST",
         body
       );
+
+      console.log(result);
+
+      return result;
     } catch (err) {
       return rejectWithValue((err as Error).message);
     }
@@ -70,45 +56,24 @@ export const signup = createAsyncThunk<AuthResponse, SignupPayload>(
   }
 );
 
-export const fetchMe = createAsyncThunk<
-  AuthUser,
-  void,
-  { state: { auth: AuthState } }
->("api/v1/auth/me", async (_, { getState, rejectWithValue }) => {
-  try {
-    const token = getState().auth.token ?? loadTokenFromStorage();
-    const res = await apiRequest<AuthUser>(
-      "api/v1/auth/me",
-      "GET",
-      undefined,
-      token ?? undefined
-    );
-    return res;
-  } catch (err) {
-    return rejectWithValue((err as Error).message);
-  }
-});
-
 const initialState: AuthState = {
   user: null,
-  token: loadTokenFromStorage(),
   status: "idle",
   error: null,
+  isAuthenticated: false,
+  initialized: false,
 };
 
 const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
-    logout(state) {
-      state.user = null;
-      state.token = null;
-      saveTokenToStorage(null);
-      state.status = "idle";
+    clearError(state) {
       state.error = null;
     },
   },
   extraReducers: (builder) => {
+    // LOGIN
     builder
       .addCase(login.pending, (state) => {
         state.status = "loading";
@@ -119,15 +84,18 @@ const authSlice = createSlice({
         (state, action: PayloadAction<AuthResponse>) => {
           state.status = "succeeded";
           state.user = action.payload.user;
-          state.token = action.payload.token;
-          saveTokenToStorage(action.payload.token);
+          state.isAuthenticated = true;
         }
       )
       .addCase(login.rejected, (state, action) => {
         state.status = "failed";
         state.error =
           (action.payload as string) ?? action.error.message ?? "Login failed";
-      })
+        state.isAuthenticated = false;
+      });
+
+    // SIGNUP
+    builder
       .addCase(signup.pending, (state) => {
         state.status = "loading";
         state.error = null;
@@ -137,27 +105,49 @@ const authSlice = createSlice({
         (state, action: PayloadAction<AuthResponse>) => {
           state.status = "succeeded";
           state.user = action.payload.user;
-          state.token = action.payload.token;
-          saveTokenToStorage(action.payload.token);
+          state.isAuthenticated = true;
         }
       )
       .addCase(signup.rejected, (state, action) => {
         state.status = "failed";
         state.error =
           (action.payload as string) ?? action.error.message ?? "Signup failed";
-      })
-      .addCase(fetchMe.pending, (state) => {
-        state.status = "loading";
-      })
-      .addCase(fetchMe.fulfilled, (state, action: PayloadAction<AuthUser>) => {
-        state.status = "succeeded";
-        state.user = action.payload;
-      })
-      .addCase(fetchMe.rejected, (state) => {
-        state.status = "failed";
+        state.isAuthenticated = false;
       });
+
+    // FETCH ME
+    // builder
+    //   .addCase(fetchMe.pending, (state) => {
+    //     state.status = "loading";
+    //   })
+    //   .addCase(fetchMe.fulfilled, (state, action: PayloadAction<AuthUser>) => {
+    //     state.status = "succeeded";
+    //     state.user = action.payload;
+    //     state.isAuthenticated = true;
+    //     state.initialized = true;
+    //   })
+    //   .addCase(fetchMe.rejected, (state, action) => {
+    //     state.status = "failed";
+    //     state.user = null;
+    //     state.isAuthenticated = false;
+    //     state.initialized = true;
+    //     state.error =
+    //       (action.payload as string) ?? "Failed to fetch user session";
+    //   });
+
+    // // LOGOUT
+    // builder
+    //   .addCase(logoutUser.fulfilled, (state) => {
+    //     state.user = null;
+    //     state.isAuthenticated = false;
+    //     state.status = "idle";
+    //     state.error = null;
+    //   })
+    //   .addCase(logoutUser.rejected, (state, action) => {
+    //     state.status = "failed";
+    //     state.error = (action.payload as string) ?? "Logout failed";
+    //   });
   },
 });
 
-export const { logout } = authSlice.actions;
 export default authSlice.reducer;
