@@ -1,23 +1,32 @@
 import { useState } from "react";
 import { useAppDispatch } from "../store/store";
 import { login } from "../features/auth/authSlice";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Login = () => {
   const dispatch = useAppDispatch();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
-  const onSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    dispatch(login({ email, password }));
+  const handleLogin = async (email: string, password: string) => {
+    const resultAction = await dispatch(login({ email, password }));
+
+    if (login.fulfilled.match(resultAction)) {
+      navigate("/"); // ✅ Redirect to home on success
+    } else {
+      alert("Login failed");
+    }
   };
 
   return (
     <div className="min-h-[calc(100vh-64px)] flex items-center justify-center px-4 py-8 sm:py-12">
       <div className="w-full max-w-sm sm:max-w-md lg:max-w-lg">
         <form
-          onSubmit={onSubmit}
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleLogin(email, password);
+          }}
           className="w-full bg-white rounded-lg p-4 sm:p-6 lg:p-8 shadow-lg border border-gray-200"
         >
           <h1 className="text-xl sm:text-2xl lg:text-3xl font-semibold mb-4 sm:mb-6 text-gray-900">

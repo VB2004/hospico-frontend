@@ -15,6 +15,7 @@ export async function apiRequest<TResponse, TBody = unknown>(
       url: path,
       method,
       data: body,
+      withCredentials: true,
       headers: token ? { Authorization: `Bearer ${token}` } : undefined,
     });
     return response.data;
