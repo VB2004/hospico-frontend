@@ -6,8 +6,7 @@ const API_BASE_URL =
 export async function apiRequest<TResponse, TBody = unknown>(
   path: string,
   method: Method = "GET",
-  body?: TBody,
-  token?: string
+  body?: TBody
 ): Promise<TResponse> {
   try {
     const response = await axios.request<TResponse>({
@@ -16,7 +15,6 @@ export async function apiRequest<TResponse, TBody = unknown>(
       method,
       data: body,
       withCredentials: true,
-      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
     });
     return response.data;
   } catch (error) {

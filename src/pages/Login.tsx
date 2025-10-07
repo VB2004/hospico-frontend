@@ -1,21 +1,23 @@
 import { useState } from "react";
+import { useSelector } from "react-redux";
 import { useAppDispatch } from "../store/store";
 import { login } from "../features/auth/authSlice";
 import { Link, useNavigate } from "react-router-dom";
+import type { RootState } from "../store/store";
 
 const Login = () => {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const { status, error } = useSelector((s: RootState) => s.auth);
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const navigate = useNavigate();
 
-  const handleLogin = async (email: string, password: string) => {
+  const handleLogin = async () => {
     const resultAction = await dispatch(login({ email, password }));
 
     if (login.fulfilled.match(resultAction)) {
-      navigate("/"); // ✅ Redirect to home on success
-    } else {
-      alert("Login failed");
+      navigate("/"); // Redirect to home
     }
   };
 
@@ -25,7 +27,7 @@ const Login = () => {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            handleLogin(email, password);
+            handleLogin();
           }}
           className="w-full bg-white rounded-lg p-4 sm:p-6 lg:p-8 shadow-lg border border-gray-200"
         >
@@ -48,12 +50,16 @@ const Login = () => {
               onChange={(e) => setPassword(e.target.value)}
             />
             <button
+              type="submit"
               className="w-full px-4 py-2 sm:py-3 rounded-md bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium transition-colors text-sm sm:text-base"
-              disabled={!email || !password}
+              disabled={!email || !password || status === "loading"}
             >
-              Login
+              {status === "loading" ? "Logging in..." : "Login"}
             </button>
-            <p className="text-xs sm:text-sm text-gray-600 text-center">
+            {error && (
+              <p className="text-red-500 text-sm text-center mt-2">{error}</p>
+            )}
+            <p className="text-xs sm:text-sm text-gray-600 text-center mt-2">
               No account?{" "}
               <Link
                 className="text-blue-600 hover:text-blue-700 font-medium"
