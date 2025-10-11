@@ -1,8 +1,15 @@
 import HospitalSearch from "../components/HospitalSearch";
 import CTASection from "../components/CTASection";
-import ImageSlider from '../components/ImageSlider';
+import ImageSlider from "../components/ImageSlider";
 import { Link } from "react-router-dom";
-import { Search, Calendar, Bell, Clock, BarChart as ChartBar, Lock } from "lucide-react";
+import {
+  Search,
+  Calendar,
+  Bell,
+  Clock,
+  BarChart as ChartBar,
+  Lock,
+} from "lucide-react";
 import Footer from "../components/Footer";
 
 const Dashboard = () => {
@@ -69,7 +76,9 @@ const Dashboard = () => {
 
             {/* For Hospitals */}
             <div className="space-y-8">
-              <h2 className="text-3xl font-bold text-gray-900">For Hospitals</h2>
+              <h2 className="text-3xl font-bold text-gray-900">
+                For Hospitals
+              </h2>
               <div className="space-y-12">
                 <Feature
                   icon={<Clock className="h-6 w-6 text-blue-600" />}
@@ -111,7 +120,15 @@ const Dashboard = () => {
 };
 
 // Helper subcomponent for icons + text
-const Feature = ({ icon, title, desc }: { icon: any; title: string; desc: string }) => (
+const Feature = ({
+  icon,
+  title,
+  desc,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  desc: string;
+}) => (
   <div className="flex items-start gap-4">
     <div className="bg-blue-50 p-3 rounded-full flex-shrink-0">{icon}</div>
     <div>

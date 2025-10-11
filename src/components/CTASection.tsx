@@ -1,5 +1,4 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 
 export default function CTASection() {
   return (
@@ -7,7 +6,8 @@ export default function CTASection() {
       <div className="max-w-4xl mx-auto text-center px-4">
         <h2 className="text-3xl font-bold mb-4">Ready to Get Started?</h2>
         <p className="text-gray-600 mb-8">
-          Join thousands of patients who trust HospiCo for their healthcare needs
+          Join thousands of patients who trust HospiCo for their healthcare
+          needs
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link

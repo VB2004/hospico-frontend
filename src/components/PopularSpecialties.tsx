@@ -1,11 +1,10 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { ChevronRight, Heart, Brain, Stethoscope } from 'lucide-react';
+import { Link } from "react-router-dom";
+import { ChevronRight, Heart, Brain, Stethoscope } from "lucide-react";
 
 const specialties = [
-  { icon: Heart, name: 'Cardiology', count: '45 Specialists' },
-  { icon: Brain, name: 'Neurology', count: '32 Specialists' },
-  { icon: Stethoscope, name: 'General Medicine', count: '78 Doctors' },
+  { icon: Heart, name: "Cardiology", count: "45 Specialists" },
+  { icon: Brain, name: "Neurology", count: "32 Specialists" },
+  { icon: Stethoscope, name: "General Medicine", count: "78 Doctors" },
 ];
 
 export default function PopularSpecialties() {
@@ -13,7 +12,10 @@ export default function PopularSpecialties() {
     <section className="max-w-7xl mx-auto px-4">
       <div className="flex justify-between items-center mb-8">
         <h2 className="text-3xl font-bold">Popular Specialties</h2>
-        <Link to="/specialties" className="text-blue-600 hover:text-blue-700 flex items-center gap-1">
+        <Link
+          to="/specialties"
+          className="text-blue-600 hover:text-blue-700 flex items-center gap-1"
+        >
           View All
           <ChevronRight className="h-4 w-4" />
         </Link>

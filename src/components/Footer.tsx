@@ -1,82 +1,91 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Facebook, Twitter, Linkedin, Instagram, Youtube, Globe2, ChevronDown, Building2 } from 'lucide-react';
+import { Link } from "react-router-dom";
+import {
+  Facebook,
+  Twitter,
+  Linkedin,
+  Instagram,
+  Youtube,
+  Globe2,
+  ChevronDown,
+  Building2,
+} from "lucide-react";
+import { useState } from "react";
 
 const footerLinks = {
   about: {
-    title: 'About Us',
+    title: "About Us",
     links: [
-      { label: 'About', href: '/about' },
-      { label: 'Our Mission', href: '/mission' },
-      { label: 'Join Our Team', href: '/careers' },
-      { label: 'Media Center', href: '/media' },
-      { label: 'Contact', href: '/contact' },
-      { label: 'News & Updates', href: '/news' },
+      { label: "About", href: "/about" },
+      { label: "Our Mission", href: "/mission" },
+      { label: "Join Our Team", href: "/careers" },
+      { label: "Media Center", href: "/media" },
+      { label: "Contact", href: "/contact" },
+      { label: "News & Updates", href: "/news" },
     ],
   },
   patients: {
-    title: 'For Patients',
+    title: "For Patients",
     links: [
-      { label: 'Find Hospitals', href: '/hospitals' },
-      { label: 'Book Appointments', href: '/appointments' },
-      { label: 'Health Resources', href: '/resources' },
-      { label: 'Patient Portal', href: '/portal' },
-      { label: 'Emergency Services', href: '/emergency' },
-      { label: 'Medical Records', href: '/records' },
-      { label: 'Download App', href: '/app' },
+      { label: "Find Hospitals", href: "/hospitals" },
+      { label: "Book Appointments", href: "/appointments" },
+      { label: "Health Resources", href: "/resources" },
+      { label: "Patient Portal", href: "/portal" },
+      { label: "Emergency Services", href: "/emergency" },
+      { label: "Medical Records", href: "/records" },
+      { label: "Download App", href: "/app" },
     ],
   },
   providers: {
-    title: 'For Healthcare Providers',
+    title: "For Healthcare Providers",
     links: [
-      { label: 'Register Hospital', href: '/register' },
-      { label: 'Provider Portal', href: '/provider-portal' },
-      { label: 'Hospital Dashboard', href: '/dashboard' },
-      { label: 'Quality Metrics', href: '/metrics' },
-      { label: 'Training Resources', href: '/training' },
-      { label: 'Partnership Programs', href: '/partnership' },
+      { label: "Register Hospital", href: "/register" },
+      { label: "Provider Portal", href: "/provider-portal" },
+      { label: "Hospital Dashboard", href: "/dashboard" },
+      { label: "Quality Metrics", href: "/metrics" },
+      { label: "Training Resources", href: "/training" },
+      { label: "Partnership Programs", href: "/partnership" },
     ],
   },
   institutions: {
-    title: 'For Institutions',
+    title: "For Institutions",
     links: [
-      { label: 'Enterprise Solutions', href: '/enterprise' },
-      { label: 'Hospital Management System', href: '/hms' },
-      { label: 'Analytics Dashboard', href: '/analytics' },
-      { label: 'Marketing Tools', href: '/marketing' },
-      { label: 'Certification Program', href: '/certification' },
+      { label: "Enterprise Solutions", href: "/enterprise" },
+      { label: "Hospital Management System", href: "/hms" },
+      { label: "Analytics Dashboard", href: "/analytics" },
+      { label: "Marketing Tools", href: "/marketing" },
+      { label: "Certification Program", href: "/certification" },
     ],
   },
   legal: {
-    title: 'Support & Legal',
+    title: "Support & Legal",
     links: [
-      { label: 'Help Center', href: '/help' },
-      { label: 'Privacy Policy', href: '/privacy' },
-      { label: 'Terms of Service', href: '/terms' },
-      { label: 'User Guidelines', href: '/guidelines' },
-      { label: 'Cookie Policy', href: '/cookies' },
-      { label: 'FAQs', href: '/faqs' },
+      { label: "Help Center", href: "/help" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Service", href: "/terms" },
+      { label: "User Guidelines", href: "/guidelines" },
+      { label: "Cookie Policy", href: "/cookies" },
+      { label: "FAQs", href: "/faqs" },
     ],
   },
 };
 
 const socialLinks = [
-  { icon: Facebook, label: 'Facebook', href: 'https://facebook.com' },
-  { icon: Twitter, label: 'Twitter', href: 'https://twitter.com' },
-  { icon: Linkedin, label: 'LinkedIn', href: 'https://linkedin.com' },
-  { icon: Instagram, label: 'Instagram', href: 'https://instagram.com' },
-  { icon: Youtube, label: 'YouTube', href: 'https://youtube.com' },
+  { icon: Facebook, label: "Facebook", href: "https://facebook.com" },
+  { icon: Twitter, label: "Twitter", href: "https://twitter.com" },
+  { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com" },
+  { icon: Instagram, label: "Instagram", href: "https://instagram.com" },
+  { icon: Youtube, label: "YouTube", href: "https://youtube.com" },
 ];
 
 const regions = [
-  'United States (English)',
-  'Canada (English)',
-  'United Kingdom (English)',
-  'Australia (English)',
-  'India (English)',
-  'Deutschland (Deutsch)',
-  'France (Français)',
-  'España (Español)',
+  "United States (English)",
+  "Canada (English)",
+  "United Kingdom (English)",
+  "Australia (English)",
+  "India (English)",
+  "Deutschland (Deutsch)",
+  "France (Français)",
+  "España (Español)",
 ];
 
 export default function Footer() {
@@ -95,7 +104,8 @@ export default function Footer() {
             <span className="text-xl font-bold">HospiCo</span>
           </Link>
           <p className="text-blue-100 max-w-md">
-            Revolutionizing healthcare accessibility by connecting patients with healthcare providers through innovative technology.
+            Revolutionizing healthcare accessibility by connecting patients with
+            healthcare providers through innovative technology.
           </p>
         </div>
 
@@ -145,7 +155,9 @@ export default function Footer() {
             >
               <Globe2 className="h-4 w-4" />
               <span>{selectedRegion}</span>
-              <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isRegionOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-200 ${isRegionOpen ? "rotate-180" : ""}`}
+              />
             </button>
 
             {isRegionOpen && (

@@ -1,5 +1,12 @@
-import React from 'react';
-import { User, Calendar, FileText, MessageSquare, Settings, Bell, Clock } from 'lucide-react';
+import {
+  User,
+  Calendar,
+  FileText,
+  MessageSquare,
+  Settings,
+  Bell,
+  Clock,
+} from "lucide-react";
 
 export default function Portal() {
   return (
@@ -28,9 +35,12 @@ export default function Portal() {
           { label: "Upcoming Appointments", value: "2", icon: Calendar },
           { label: "Recent Reports", value: "3", icon: FileText },
           { label: "Unread Messages", value: "5", icon: MessageSquare },
-          { label: "Next Check-up", value: "15 Days", icon: Clock }
+          { label: "Next Check-up", value: "15 Days", icon: Clock },
         ].map((stat) => (
-          <div key={stat.label} className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+          <div
+            key={stat.label}
+            className="bg-white p-6 rounded-xl shadow-sm border border-gray-100"
+          >
             <div className="flex items-center gap-4">
               <div className="bg-blue-50 p-3 rounded-full">
                 <stat.icon className="h-6 w-6 text-blue-600" />
@@ -49,26 +59,33 @@ export default function Portal() {
         {/* Appointments */}
         <div className="lg:col-span-2 space-y-6">
           <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-            <h2 className="text-xl font-semibold mb-4">Upcoming Appointments</h2>
+            <h2 className="text-xl font-semibold mb-4">
+              Upcoming Appointments
+            </h2>
             <div className="space-y-4">
               {[
                 {
                   doctor: "Dr. Sarah Chen",
                   specialty: "Cardiology",
                   date: "March 15, 2024",
-                  time: "10:00 AM"
+                  time: "10:00 AM",
                 },
                 {
                   doctor: "Dr. Michael Rodriguez",
                   specialty: "General Check-up",
                   date: "March 20, 2024",
-                  time: "2:30 PM"
-                }
+                  time: "2:30 PM",
+                },
               ].map((appointment) => (
-                <div key={appointment.date} className="flex items-center justify-between p-4 border border-gray-100 rounded-lg">
+                <div
+                  key={appointment.date}
+                  className="flex items-center justify-between p-4 border border-gray-100 rounded-lg"
+                >
                   <div>
                     <p className="font-medium">{appointment.doctor}</p>
-                    <p className="text-sm text-gray-600">{appointment.specialty}</p>
+                    <p className="text-sm text-gray-600">
+                      {appointment.specialty}
+                    </p>
                   </div>
                   <div className="text-right">
                     <p className="font-medium">{appointment.date}</p>
@@ -80,36 +97,45 @@ export default function Portal() {
           </div>
 
           <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-            <h2 className="text-xl font-semibold mb-4">Recent Medical Reports</h2>
+            <h2 className="text-xl font-semibold mb-4">
+              Recent Medical Reports
+            </h2>
             <div className="space-y-4">
               {[
                 {
                   title: "Blood Test Results",
                   date: "March 1, 2024",
-                  doctor: "Dr. Emily White"
+                  doctor: "Dr. Emily White",
                 },
                 {
                   title: "X-Ray Report",
                   date: "February 25, 2024",
-                  doctor: "Dr. James Wilson"
+                  doctor: "Dr. James Wilson",
                 },
                 {
                   title: "Annual Check-up Summary",
                   date: "February 15, 2024",
-                  doctor: "Dr. Sarah Chen"
-                }
+                  doctor: "Dr. Sarah Chen",
+                },
               ].map((report) => (
-                <div key={report.title} className="flex items-center justify-between p-4 border border-gray-100 rounded-lg">
+                <div
+                  key={report.title}
+                  className="flex items-center justify-between p-4 border border-gray-100 rounded-lg"
+                >
                   <div className="flex items-center gap-3">
                     <FileText className="h-5 w-5 text-blue-600" />
                     <div>
                       <p className="font-medium">{report.title}</p>
-                      <p className="text-sm text-gray-600">By {report.doctor}</p>
+                      <p className="text-sm text-gray-600">
+                        By {report.doctor}
+                      </p>
                     </div>
                   </div>
                   <div className="text-right">
                     <p className="text-sm text-gray-600">{report.date}</p>
-                    <button className="text-blue-600 text-sm hover:text-blue-700">View</button>
+                    <button className="text-blue-600 text-sm hover:text-blue-700">
+                      View
+                    </button>
                   </div>
                 </div>
               ))}
@@ -141,7 +167,7 @@ export default function Portal() {
               {[
                 { label: "Message Doctor", icon: MessageSquare },
                 { label: "View Medical History", icon: FileText },
-                { label: "Update Information", icon: Settings }
+                { label: "Update Information", icon: Settings },
               ].map((action) => (
                 <button
                   key={action.label}
