@@ -11,6 +11,7 @@ import { useSelector } from "react-redux";
 import type { RootState } from "./store/store";
 import { useAuthInitializer } from "./hooks/useAuthInitializer";
 import FullScreenLoader from "./components/FullScreenLoader";
+import PartnerLogin from "./pages/PartnerLogin";
 import Emergency from "./pages/Emergency";
 
 function App() {
@@ -32,6 +33,7 @@ function App() {
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
+          <Route path="/partner-login" element={<PartnerLogin />} />
           <Route
             path="/dashboard"
             element={
