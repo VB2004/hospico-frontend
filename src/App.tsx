@@ -1,4 +1,5 @@
 import "./App.css";
+// import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
@@ -10,6 +11,7 @@ import { useSelector } from "react-redux";
 import type { RootState } from "./store/store";
 import { useAuthInitializer } from "./hooks/useAuthInitializer";
 import FullScreenLoader from "./components/FullScreenLoader";
+import Emergency from "./pages/Emergency";
 
 function App() {
   useAuthInitializer();
@@ -47,7 +49,7 @@ function App() {
             }
           />
           <Route path="/hospitals" element={<FindHospitals />} />
-          <Route path="/emergency" element={<Dashboard />} />
+          <Route path="/emergency" element={<Emergency />} />
           <Route path="/" element={<Dashboard />} />
         </Routes>
       </div>

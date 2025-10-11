@@ -1,6 +1,10 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+interface Props {
+  defaultCity?: string;
+}
+
 const HospitalSearch = () => {
   const navigate = useNavigate();
   const [searchText, setSearchText] = useState("");

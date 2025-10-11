@@ -1,210 +1,183 @@
-import { Link } from "react-router-dom";
-import DomainAddIcon from "@mui/icons-material/DomainAdd";
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Building2, Phone, User, Menu, X, ChevronDown } from "lucide-react";
+import { useSelector } from "react-redux";
+import type { RootState } from "../store/store";
 
-const Navbar = () => {
-  const [showResourcesDropdown, setShowResourcesDropdown] = useState(false);
+export default function Navbar() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isResourcesOpen, setIsResourcesOpen] = useState(false);
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
 
-  const copyPhoneNumber = () => {
-    navigator.clipboard.writeText("+91-9876543210");
-  };
+  const { isAuthenticated } = useSelector((s: RootState) => s.auth);
+
+  const mainLinks = [
+    { name: "Find Hospitals", to: "/hospitals" },
+    { name: "Emergency", to: "/emergency" },
+  ];
+
+  const resourceLinks = [
+    { name: "Health Resources", to: "/resources" },
+    { name: "Blog", to: "/blog" },
+    { name: "FAQs", to: "/faqs" },
+  ];
+
+  const userLinks = [
+    { name: "My Profile", to: "/profile" },
+    { name: "My Appointments", to: "/appointments" },
+    { name: "Medical Reports", to: "/reports" },
+  ];
+
+  const handleSignOut = async () => {};
 
   return (
-    <nav className="bg-white shadow-md border-b border-gray-200">
-      <div className=" px-4 py-3 sm:py-4">
-        {/* Mobile Layout */}
-        <div className="md:hidden flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2">
-            <DomainAddIcon className="text-blue-600" />
-            <span className="font-bold text-blue-700 text-lg sm:text-xl">
+    <nav className="bg-white shadow-md sticky top-0 z-50">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center h-20">
+          {/* Logo */}
+          <Link to="/" className="flex items-center space-x-2">
+            <div className="bg-gradient-to-r from-blue-600 to-blue-500 p-2 rounded-lg">
+              <Building2 className="h-6 w-6 text-white" />
+            </div>
+            <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-blue-500 text-transparent bg-clip-text">
               HospiCo
             </span>
           </Link>
 
-          <button
-            onClick={() => setShowResourcesDropdown(!showResourcesDropdown)}
-            className="p-2 text-gray-700 hover:text-blue-600"
-          >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
-          </button>
-        </div>
-
-        {/* Desktop Layout */}
-        <div className="hidden md:flex items-center justify-between">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <DomainAddIcon className="text-blue-600" />
-            <span className="font-bold text-blue-700 text-xl">HospiCo</span>
-          </Link>
-
-          {/* Center Navigation */}
-          <div className="flex items-center gap-6 lg:gap-8">
-            <Link
-              to="/hospitals"
-              className="text-gray-700 hover:text-blue-600 font-medium transition-colors"
-            >
-              Find Hospitals
-            </Link>
-
-            <Link
-              to="/emergency"
-              className="text-gray-700 hover:text-blue-600 font-medium transition-colors"
-            >
-              Emergency
-            </Link>
-
-            <div className="relative">
-              <button
-                onClick={() => setShowResourcesDropdown(!showResourcesDropdown)}
-                className="text-gray-700 hover:text-blue-600 font-medium transition-colors flex items-center gap-1"
+          {/* Desktop Menu */}
+          <div className="hidden lg:flex items-center space-x-8 ml-12">
+            {mainLinks.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className="text-gray-700 hover:text-blue-600 transition-colors"
               >
-                Resources
-                <svg
-                  className={`w-4 h-4 transition-transform ${
-                    showResourcesDropdown ? "rotate-180" : ""
-                  }`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
-              </button>
+                {link.name}
+              </Link>
+            ))}
 
-              {showResourcesDropdown && (
-                <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-gray-200 py-2 z-50">
-                  <a
-                    href="#"
-                    className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50"
-                  >
-                    Healthcare Guides
-                  </a>
-                  <a
-                    href="#"
-                    className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50"
-                  >
-                    Medical Specialties
-                  </a>
-                  <a
-                    href="#"
-                    className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50"
-                  >
-                    FAQ
-                  </a>
+            {/* Resources Dropdown (hover-based) */}
+            <div
+              className="relative"
+              onMouseEnter={() => setIsResourcesOpen(true)}
+              onMouseLeave={() => setIsResourcesOpen(false)}
+            >
+              <button className="flex items-center text-gray-700 hover:text-blue-600 transition-colors">
+                Resources <ChevronDown className="h-4 w-4 ml-1" />
+              </button>
+              {isResourcesOpen && (
+                <div className="absolute top-full left-0 w-48 bg-white rounded-lg shadow-lg py-2">
+                  {resourceLinks.map((link) => (
+                    <Link
+                      key={link.to}
+                      to={link.to}
+                      className="block px-4 py-2 text-gray-700 hover:bg-blue-50"
+                    >
+                      {link.name}
+                    </Link>
+                  ))}
                 </div>
               )}
             </div>
           </div>
 
-          {/* Right Side Items */}
-          <div className="flex items-center gap-3 lg:gap-6">
-            <button
-              onClick={copyPhoneNumber}
-              className="hidden lg:block text-gray-700 hover:text-blue-600 font-medium transition-colors cursor-pointer text-sm"
+          {/* Desktop Right Menu */}
+          <div className="hidden lg:flex items-center space-x-6 ml-auto">
+            <a
+              href="tel:1234567890"
+              className="flex items-center space-x-2 text-gray-600 hover:text-blue-600"
             >
-              +91-9876543210
-            </button>
+              <Phone className="h-5 w-5" />
+              <span>1-234-567-890</span>
+            </a>
 
-            <Link
-              to="/partner-login"
-              className="text-gray-700 hover:text-blue-600 font-medium transition-colors text-sm lg:text-base"
-            >
-              Partner Portal
-            </Link>
+            {/* Account Dropdown (click-based) */}
+            {isAuthenticated ? (
+              <div className="relative">
+                <button
+                  onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
+                  className="flex items-center space-x-2 text-gray-600 hover:text-blue-600"
+                >
+                  <User className="h-5 w-5" />
+                  <span>Account</span>
+                  <ChevronDown className="h-4 w-4" />
+                </button>
 
-            <Link
-              to="/book-appointment"
-              className="bg-blue-600 hover:bg-blue-700 text-white px-3 lg:px-4 py-2 rounded-lg font-medium transition-colors text-sm lg:text-base"
-            >
+                {isUserMenuOpen && (
+                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2">
+                    {userLinks.map((link) => (
+                      <Link
+                        key={link.to}
+                        to={link.to}
+                        className="block px-4 py-2 text-gray-700 hover:bg-blue-50"
+                      >
+                        {link.name}
+                      </Link>
+                    ))}
+                    <hr className="my-2" />
+                    <button
+                      className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-blue-50"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleSignOut();
+                      }}
+                    >
+                      Sign Out
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <></>
+            )}
+
+            <button className="px-6 py-2.5 bg-gradient-to-r from-blue-600 to-blue-500 text-white rounded-lg hover:from-blue-700 hover:to-blue-600 transition-all duration-200">
               Book Appointment
-            </Link>
+            </button>
           </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="lg:hidden ml-auto p-2 text-gray-600 hover:text-blue-600 transition-colors"
+          >
+            {isMenuOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
+          </button>
         </div>
 
         {/* Mobile Menu */}
-        {showResourcesDropdown && (
-          <div className="md:hidden mt-4 py-4 border-t border-gray-200">
-            <div className="flex flex-col space-y-3">
+        {isMenuOpen && (
+          <div className="lg:hidden py-4 border-t border-gray-100 space-y-4">
+            {[...mainLinks, ...resourceLinks].map((link) => (
               <Link
-                to="/hospitals"
-                className="text-gray-700 hover:text-blue-600 font-medium py-2"
-                onClick={() => setShowResourcesDropdown(false)}
+                key={link.to}
+                to={link.to}
+                className="block py-2 text-gray-700 hover:text-blue-600"
               >
-                Find Hospitals
+                {link.name}
               </Link>
+            ))}
+
+            {userLinks.map((link) => (
               <Link
-                to="/emergency"
-                className="text-gray-700 hover:text-blue-600 font-medium py-2"
-                onClick={() => setShowResourcesDropdown(false)}
+                key={link.to}
+                to={link.to}
+                className="block py-2 text-gray-700 hover:text-blue-600"
               >
-                Emergency
+                {link.name}
               </Link>
-              <div className="space-y-2">
-                <span className="text-gray-700 font-medium">Resources</span>
-                <div className="ml-4 space-y-1">
-                  <a
-                    href="#"
-                    className="block text-gray-600 hover:text-blue-600 py-1"
-                  >
-                    Healthcare Guides
-                  </a>
-                  <a
-                    href="#"
-                    className="block text-gray-600 hover:text-blue-600 py-1"
-                  >
-                    Medical Specialties
-                  </a>
-                  <a
-                    href="#"
-                    className="block text-gray-600 hover:text-blue-600 py-1"
-                  >
-                    FAQ
-                  </a>
-                </div>
-              </div>
-              <button
-                onClick={copyPhoneNumber}
-                className="text-gray-700 hover:text-blue-600 font-medium py-2 text-left"
-              >
-                +91-9876543210
-              </button>
-              <Link
-                to="/partner-login"
-                className="text-gray-700 hover:text-blue-600 font-medium py-2"
-                onClick={() => setShowResourcesDropdown(false)}
-              >
-                Partner Portal
-              </Link>
-              <Link
-                to="/book-appointment"
-                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors inline-block text-center"
-                onClick={() => setShowResourcesDropdown(false)}
-              >
-                Book Appointment
-              </Link>
-            </div>
+            ))}
+
+            <button className="w-full mt-4 px-6 py-2.5 bg-gradient-to-r from-blue-600 to-blue-500 text-white rounded-lg hover:from-blue-700 hover:to-blue-600 transition-all duration-200">
+              Book Appointment
+            </button>
           </div>
         )}
       </div>
     </nav>
   );
-};
-
-export default Navbar;
+}
