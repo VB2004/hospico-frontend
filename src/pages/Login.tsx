@@ -8,7 +8,10 @@ import type { RootState } from "../store/store";
 const Login = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const { status, error } = useSelector((s: RootState) => s.auth);
+  const {
+    status,
+    // error
+  } = useSelector((s: RootState) => s.auth);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -56,9 +59,9 @@ const Login = () => {
             >
               {status === "loading" ? "Logging in..." : "Login"}
             </button>
-            {error && (
+            {/* {error && (
               <p className="text-red-500 text-sm text-center mt-2">{error}</p>
-            )}
+            )} */}
             <p className="text-xs sm:text-sm text-gray-600 text-center mt-2">
               No account?{" "}
               <Link
