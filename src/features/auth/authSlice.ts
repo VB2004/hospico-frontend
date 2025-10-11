@@ -86,6 +86,22 @@ export const partnerLogin = createAsyncThunk<AuthResponse, Credentials>(
   }
 );
 
+export const partnerGoogleLogin = createAsyncThunk<AuthResponse>(
+  "api/v1/auth/partner/google",
+  async (_body, { rejectWithValue }) => {
+    try {
+      const result = await apiRequest<AuthResponse>(
+        "api/v1/auth/partner/google",
+        "GET"
+      );
+
+      return result;
+    } catch (error) {
+      return rejectWithValue((error as Error).message);
+    }
+  }
+);
+
 const initialState: AuthState = {
   user: null,
   status: "idle",

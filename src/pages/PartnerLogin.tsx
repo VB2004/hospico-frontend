@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useAppDispatch } from "../store/store";
 import { partnerLogin } from "../features/auth/authSlice";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../api";
 
 const PartnerLogin = () => {
   const dispatch = useAppDispatch();
@@ -17,6 +18,10 @@ const PartnerLogin = () => {
     if (partnerLogin.fulfilled.match(resultAction)) {
       navigate("/");
     }
+  };
+
+  const handleGoogleLogin = async () => {
+    window.location.href = `${API_BASE_URL}/api/v1/auth/partner/google`;
   };
 
   return (
@@ -38,6 +43,10 @@ const PartnerLogin = () => {
         {/* Google Button */}
         <button
           type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            handleGoogleLogin();
+          }}
           className="w-full border rounded-lg border-gray-300 hover:bg-gray-100 flex items-center justify-center gap-2 mb-4 p-2"
         >
           <img
