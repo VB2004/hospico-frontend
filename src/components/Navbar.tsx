@@ -12,7 +12,7 @@ export default function Navbar() {
   const { isAuthenticated } = useSelector((s: RootState) => s.auth);
 
   const mainLinks = [
-    { name: "Find Hospitals", to: "/hospitals" },
+    { name: "Find Hospitals", to: "/find-hospitals" },
     { name: "Emergency", to: "/emergency" },
   ];
 
@@ -132,7 +132,11 @@ export default function Navbar() {
             )}
 
             <button className="px-6 py-2.5 bg-gradient-to-r from-blue-600 to-blue-500 text-white rounded-lg hover:from-blue-700 hover:to-blue-600 transition-all duration-200">
-              Book Appointment
+              <Link
+                to="/find-hospitals"
+              >
+                Book Appointment
+              </Link>
             </button>
           </div>
 

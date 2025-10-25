@@ -34,7 +34,7 @@ const Dashboard = () => {
       <div className="max-w-7xl mx-auto px-4 mt-16">
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
-            to="/book-appointment"
+            to="/find-hospitals"
             className="px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-500 text-white rounded-xl text-lg font-semibold hover:from-blue-700 hover:to-blue-600 transition-all duration-300 text-center shadow-soft hover:shadow-hover transform hover:scale-[1.02]"
           >
             Book an Appointment

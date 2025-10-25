@@ -1,7 +1,7 @@
 import axios, { AxiosError, type Method } from "axios";
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3000";
+  import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8080"; // Updated to match backend
 
 export async function apiRequest<TResponse, TBody = unknown>(
   path: string,

@@ -2,12 +2,16 @@ import { useState } from "react";
 import { useAppDispatch } from "../store/store";
 import { signup } from "../features/auth/authSlice";
 import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
+import type { RootState } from "../store/store";
 
 const Signup = () => {
   const dispatch = useAppDispatch();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
+
+  const { error } = useSelector((state: RootState) => state.auth);
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -62,6 +66,9 @@ const Signup = () => {
             </p>
           </div>
         </form>
+        {error && (
+          <p className="text-red-500 text-sm text-center mt-2">{error}</p>
+        )}
       </div>
     </div>
   );

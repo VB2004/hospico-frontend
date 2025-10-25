@@ -17,7 +17,7 @@ const Login = () => {
     const resultAction = await dispatch(login({ email, password }));
 
     if (login.fulfilled.match(resultAction)) {
-      navigate("/dashboard"); // Redirect to home
+      navigate("/dashboard"); // Redirect to dashboard
     }
   };
 
@@ -95,10 +95,13 @@ const Login = () => {
               </div>
 
               <div className="space-y-4">
-                <button className="w-full flex items-center justify-center p-3 rounded-md border border-gray-300 text-gray-800 font-medium hover:bg-gray-50 transition-colors">
+                <Link
+                  to="/partner-login"
+                  className="w-full flex items-center justify-center p-3 rounded-md border border-gray-300 text-gray-800 font-medium hover:bg-gray-50 transition-colors"
+                >
                   Hospital Partner
                   <span className="ml-auto text-xl">→</span>
-                </button>
+                </Link>
                 <button
                   className="w-full flex items-center justify-between p-3 rounded-md border border-gray-300 text-gray-400 font-medium cursor-not-allowed"
                   disabled
@@ -113,7 +116,7 @@ const Login = () => {
                   className="text-blue-600 hover:text-blue-700 font-medium"
                   to="/signup"
                 >
-                  Back to Homepage
+                  New User? Signup!
                 </Link>
               </p>
             </div>

@@ -15,6 +15,12 @@ export const store = configureStore({
   reducer: {
     auth: persistedAuthReducer,
   },
+  middleware: (defaultMiddleware) =>
+    defaultMiddleware({
+      serializableCheck: {
+        ignoredActions: ["persist/PERSIST", "persist/REHYDRATE"],
+      },
+    }),
 });
 
 export const persistor = persistStore(store);

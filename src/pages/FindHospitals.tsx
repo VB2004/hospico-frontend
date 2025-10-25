@@ -1,14 +1,18 @@
 import { useEffect, useState } from "react";
 import HospitalSearch from "../components/HospitalSearch";
 import ProtectedRoute from "../components/ProtectedRoute";
+import { apiRequest } from "../api";
+import defaultHospitalImage from "../assets/images/default-hospital.jpeg";
 
 interface Hospital {
   id: string;
   name: string;
-  city: string;
-  specialties: string[];
-  rating: number;
-  distance: string;
+  city?: string;
+  specialties?: string[];
+  specializations?: string[]; // Temporary property for mapping
+  rating?: number;
+  distance?: string;
+  imageUrl?: string; // Added property for hospital image URL
 }
 
 const FindHospitals = () => {
@@ -16,39 +20,56 @@ const FindHospitals = () => {
   const [query, setQuery] = useState("");
   const [location, setLocation] = useState("Vijayawada");
 
+  // Data states
+  const [hospitals, setHospitals] = useState<Hospital[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
     setQuery(urlParams.get("q") || "");
     setLocation(urlParams.get("loc") || "Vijayawada");
   }, []);
 
-  // Mock hospital data
-  const hospitals: Hospital[] = [
-    {
-      id: "1",
-      name: "Apollo Hospitals",
-      city: location,
-      specialties: ["Cardiology", "Orthopedics", "Neurology"],
-      rating: 4.5,
-      distance: "2.1 km",
-    },
-    {
-      id: "2",
-      name: "CARE Hospitals",
-      city: location,
-      specialties: ["Neurology", "Pediatrics", "Oncology"],
-      rating: 4.3,
-      distance: "3.5 km",
-    },
-    {
-      id: "3",
-      name: "KIMS Hospitals",
-      city: location,
-      specialties: ["Oncology", "Gynecology", "Cardiology"],
-      rating: 4.1,
-      distance: "1.8 km",
-    },
-  ];
+  useEffect(() => {
+    let cancelled = false;
+
+    const fetchHospitals = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        // Call the backend clinics endpoint. We use the absolute URL to ensure it hits port 8080.
+        const data = await apiRequest<Hospital[]>(
+          "http://localhost:8080/api/clinics",
+          "GET"
+        );
+
+        if (!cancelled) {
+          const transformedData = (data || []).map((hospital) => ({
+            ...hospital,
+            specialties: hospital.specializations, // Map `specializations` to `specialties`
+          }));
+          setHospitals(transformedData);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError((err as Error)?.message || "Failed to load hospitals");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
+    fetchHospitals();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    console.log("Fetched hospitals:", hospitals);
+  }, [hospitals]);
 
   // Filter hospitals based on search query
   const filteredHospitals = hospitals.filter((hospital) =>
@@ -64,59 +85,57 @@ const FindHospitals = () => {
           {/* Results */}
           <div className="mt-8">
             <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-4">
-              Hospitals in {location}
+              Hospitals{location ? ` in ${location}` : ""}
               {query && (
-                <span className="text-gray-600 font-normal">
-                  {" "}
-                  for "{query}"
-                </span>
+                <span className="text-gray-600 font-normal"> {" "}for "{query}"</span>
               )}
             </h2>
 
-            {filteredHospitals.length === 0 ? (
+            {loading ? (
               <div className="bg-white rounded-lg p-6 text-center">
-                <p className="text-gray-600">
-                  No hospitals found matching your search.
-                </p>
+                <p className="text-gray-600">Loading hospitals…</p>
+              </div>
+            ) : error ? (
+              <div className="bg-white rounded-lg p-6 text-center">
+                <p className="text-red-600">{error}</p>
+              </div>
+            ) : filteredHospitals.length === 0 ? (
+              <div className="bg-white rounded-lg p-6 text-center">
+                <p className="text-gray-600">No hospitals found.</p>
               </div>
             ) : (
-              <div className="grid gap-4 sm:gap-6">
-                {filteredHospitals.map((hospital) => (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredHospitals.slice(0, 3).map((hospital) => (
                   <div
                     key={hospital.id}
-                    className="bg-white border border-gray-200 rounded-lg p-4 sm:p-6 shadow-sm hover:shadow-md transition-shadow"
+                    className="bg-white border border-gray-200 rounded-lg p-4 sm:p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col"
                   >
-                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between">
-                      <div className="flex-1">
-                        <h3 className="text-lg font-semibold text-gray-900 mb-1">
-                          {hospital.name}
-                        </h3>
-                        <div className="flex items-center gap-4 text-sm text-gray-600 mb-3">
-                          <span className="flex items-center gap-1">
-                            📍 {hospital.city}
-                          </span>
-                          <span>{hospital.distance}</span>
-                          <span className="flex items-center gap-1">
-                            ⭐ {hospital.rating}
-                          </span>
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                          {hospital.specialties.map((specialty) => (
-                            <span
-                              key={specialty}
-                              className="rounded-full bg-blue-100 text-blue-700 px-2 py-1 text-xs font-medium"
-                            >
-                              {specialty}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="mt-4 sm:mt-0 sm:ml-4">
-                        <button className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md font-medium text-sm transition-colors">
-                          Book Appointment
-                        </button>
-                      </div>
+                    <img
+                      src={hospital.imageUrl || defaultHospitalImage}
+                      alt={hospital.name}
+                      className="w-full h-48 object-cover rounded-md mb-4"
+                    />
+                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                      {hospital.name}
+                    </h3>
+                    <div className="text-sm text-gray-600 mb-3">
+                      {hospital.city && <p>📍 {hospital.city}</p>}
+                      <p>{hospital.distance ?? "—"}</p>
+                      <p>⭐ {hospital.rating ?? "—"}</p>
                     </div>
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {(hospital.specialties || []).map((specialty) => (
+                        <span
+                          key={specialty}
+                          className="rounded-full bg-blue-100 text-blue-700 px-2 py-1 text-xs font-medium"
+                        >
+                          {specialty}
+                        </span>
+                      ))}
+                    </div>
+                    <button className="mt-auto px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md font-medium text-sm transition-colors">
+                      Book Appointment
+                    </button>
                   </div>
                 ))}
               </div>

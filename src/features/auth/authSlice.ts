@@ -20,19 +20,26 @@ export type AuthState = {
 
 type Credentials = { email: string; password: string };
 type SignupPayload = { email: string; password: string; name?: string };
-type AuthResponse = { user: AuthUser; token: string };
+// Updated AuthResponse type to match backend response
+export type AuthResponse = {
+  success: boolean;
+  message: string;
+  id: number;
+  email: string;
+  name: string;
+  role: string;
+  token: string;
+};
 
 export const login = createAsyncThunk<AuthResponse, Credentials>(
-  "api/v1/auth/login",
+  "auth/login",
   async (body, { rejectWithValue }) => {
     try {
       const result = await apiRequest<AuthResponse, Credentials>(
-        "api/v1/auth/login",
+        "http://localhost:8080/api/auth/login",
         "POST",
         body
       );
-
-      console.log(result);
 
       return result;
     } catch (err) {
@@ -42,14 +49,16 @@ export const login = createAsyncThunk<AuthResponse, Credentials>(
 );
 
 export const signup = createAsyncThunk<AuthResponse, SignupPayload>(
-  "api/v1/auth/signup",
+  "auth/signup",
   async (body, { rejectWithValue }) => {
     try {
-      return await apiRequest<AuthResponse, SignupPayload>(
-        "api/v1/auth/signup",
+      const result = await apiRequest<AuthResponse, SignupPayload>(
+        "http://localhost:8080/api/auth/signup",
         "POST",
         body
       );
+
+      return result;
     } catch (err) {
       return rejectWithValue((err as Error).message);
     }
@@ -130,7 +139,12 @@ const authSlice = createSlice({
         login.fulfilled,
         (state, action: PayloadAction<AuthResponse>) => {
           state.status = "succeeded";
-          state.user = action.payload.user;
+          if (action.payload && action.payload.id) {
+            state.user = {
+              id: action.payload.id.toString(),
+              email: action.payload.email,
+            };
+          }
           state.isAuthenticated = true;
           state.initialized = true;
         }
@@ -154,7 +168,12 @@ const authSlice = createSlice({
         signup.fulfilled,
         (state, action: PayloadAction<AuthResponse>) => {
           state.status = "succeeded";
-          state.user = action.payload.user;
+          if (action.payload && action.payload.id) {
+            state.user = {
+              id: action.payload.id.toString(),
+              email: action.payload.email,
+            };
+          }
           state.isAuthenticated = true;
           state.initialized = true;
         }
