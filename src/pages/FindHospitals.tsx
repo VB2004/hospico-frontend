@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import HospitalSearch from "../components/HospitalSearch";
 import ProtectedRoute from "../components/ProtectedRoute";
 import { apiRequest } from "../api";
@@ -6,6 +7,7 @@ import defaultHospitalImage from "../assets/images/default-hospital.jpeg";
 
 interface Hospital {
   id: string;
+  clinicId?: string; // Temporary property for mapping
   name: string;
   city?: string;
   specialties?: string[];
@@ -13,9 +15,12 @@ interface Hospital {
   rating?: number;
   distance?: string;
   imageUrl?: string; // Added property for hospital image URL
+  imageurl?: string; // Added property for mapping fetched data
 }
 
 const FindHospitals = () => {
+  const navigate = useNavigate();
+
   // Parse URL params on mount
   const [query, setQuery] = useState("");
   const [location, setLocation] = useState("Vijayawada");
@@ -47,7 +52,9 @@ const FindHospitals = () => {
         if (!cancelled) {
           const transformedData = (data || []).map((hospital) => ({
             ...hospital,
+            id: hospital.clinicId ? hospital.clinicId.toString() : "unknown", // Ensure `id` is always a string
             specialties: hospital.specializations, // Map `specializations` to `specialties`
+            imageUrl: hospital.imageurl, // Map `imageurl` to `imageUrl`
           }));
           setHospitals(transformedData);
         }
@@ -108,7 +115,8 @@ const FindHospitals = () => {
                 {filteredHospitals.slice(0, 3).map((hospital) => (
                   <div
                     key={hospital.id}
-                    className="bg-white border border-gray-200 rounded-lg p-4 sm:p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col"
+                    className="bg-white border border-gray-200 rounded-lg p-4 sm:p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col cursor-pointer"
+                    onClick={() => navigate(`/find-hospital/${hospital.id}`)}
                   >
                     <img
                       src={hospital.imageUrl || defaultHospitalImage}

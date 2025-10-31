@@ -13,6 +13,7 @@ import { useAuthInitializer } from "./hooks/useAuthInitializer";
 import FullScreenLoader from "./components/FullScreenLoader";
 import PartnerLogin from "./pages/PartnerLogin";
 import Emergency from "./pages/Emergency";
+import HospitalProfile from "./pages/HospitalProfile";
 
 function App() {
   useAuthInitializer();
@@ -52,6 +53,7 @@ function App() {
           />
           <Route path="/hospitals" element={<FindHospitals />} />
           <Route path="/emergency" element={<Emergency />} />
+          <Route path="/find-hospital/:id" element={<HospitalProfile />} />
           <Route path="/" element={<Dashboard />} />
         </Routes>
       </div>
