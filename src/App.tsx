@@ -14,6 +14,7 @@ import FullScreenLoader from "./components/FullScreenLoader";
 import PartnerLogin from "./pages/PartnerLogin";
 import Emergency from "./pages/Emergency";
 import HospitalProfile from "./pages/HospitalProfile";
+import BookAppointment from "./pages/BookAppointment";
 
 function App() {
   useAuthInitializer();
@@ -55,6 +56,10 @@ function App() {
           <Route path="/emergency" element={<Emergency />} />
           <Route path="/find-hospital/:id" element={<HospitalProfile />} />
           <Route path="/" element={<Dashboard />} />
+          <Route
+            path="/book-appointment/:doctorId/:clinicId"
+            element={<BookAppointment />}
+          />
         </Routes>
       </div>
     </BrowserRouter>

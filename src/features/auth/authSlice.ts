@@ -66,11 +66,11 @@ export const signup = createAsyncThunk<AuthResponse, SignupPayload>(
 );
 
 export const fetchMe = createAsyncThunk<AuthUser>(
-  "api/v1/auth/me",
+  "api/auth/me",
   async (_, { rejectWithValue }) => {
     try {
       // This endpoint checks JWT validity from cookie
-      const result = await apiRequest<AuthUser>("api/v1/auth/me", "GET");
+      const result = await apiRequest<AuthUser>("api/auth/me", "GET");
       return result;
     } catch (err) {
       return rejectWithValue((err as Error).message);
