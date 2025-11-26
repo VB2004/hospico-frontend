@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import defaultHospitalImage from "../assets/images/default-hospital.jpeg";
 import defaultDoctorImage from "../assets/images/default-doctor.jpeg";
 import { apiRequest } from "../api";
@@ -27,6 +28,11 @@ interface Hospital {
 
 const HospitalProfile = () => {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+  const handleBookAppointment = (doctorId: string) => {
+    navigate(`/book-appointment/${doctorId}/${id}`);
+  };
+
   const [hospital, setHospital] = useState<Hospital | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -64,45 +70,108 @@ const HospitalProfile = () => {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-6 sm:py-8">
-      <div className="bg-white rounded-lg shadow-lg p-6">
-        <img
-          src={hospital.imageUrl || defaultHospitalImage}
-          alt={hospital.name}
-          className="w-full h-64 object-cover rounded-md mb-4"
-        />
-        <h1 className="text-2xl font-bold mb-2">{hospital.name}</h1>
-        <p className="text-gray-600 mb-2">📍 {hospital.address}, {hospital.city}</p>
-        {hospital.phone && <p className="text-gray-600 mb-4">📞 {hospital.phone}</p>}
-        <h2 className="text-xl font-semibold mb-2">Specializations</h2>
-        <ul className="list-disc list-inside mb-4">
-          {hospital.specializations.map((specialization) => (
-            <li key={specialization}>{specialization}</li>
-          ))}
-        </ul>
-        <h2 className="text-xl font-semibold mb-4">Doctors</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {hospital.doctors.map((doctor) => (
-            <div
-              key={doctor.id}
-              className="bg-gray-50 border border-gray-200 rounded-lg p-4 flex flex-col items-center"
+  <div className="max-w-6xl mx-auto px-4 py-8">
+    {/* Header Card */}
+    <div className="bg-white rounded-2xl shadow-md overflow-hidden mb-10">
+      <img
+        src={hospital.imageUrl || defaultHospitalImage}
+        alt={hospital.name}
+        className="w-full h-72 object-cover"
+      />
+
+      <div className="p-6 sm:p-8">
+        <h1 className="text-3xl font-bold text-gray-900 mb-3">{hospital.name}</h1>
+
+        <div className="flex items-start gap-2 text-gray-700 mb-4">
+          <span className="text-red-500 text-xl">📍</span>
+          <p className="leading-tight">
+            {hospital.address}, {hospital.city}
+          </p>
+        </div>
+
+        {hospital.phone && (
+          <div className="flex items-center gap-2 text-gray-700 mb-4">
+            <span className="text-blue-600 text-xl">📞</span>
+            <p>{hospital.phone}</p>
+          </div>
+        )}
+
+        {/* Specializations */}
+        <h2 className="text-xl font-semibold text-gray-800 mb-3">
+          Specializations
+        </h2>
+        <div className="flex flex-wrap gap-2 mb-6">
+          {hospital.specializations.map((spec) => (
+            <span
+              key={spec}
+              className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium"
             >
-              <img
-                src={doctor.imageUrl || defaultDoctorImage}
-                alt={doctor.name}
-                className="w-24 h-24 object-cover rounded-full mb-4"
-              />
-              <h3 className="text-lg font-semibold mb-1">{doctor.name}</h3>
-              <p className="text-sm text-gray-600 mb-1">{doctor.qualification}</p>
-              <p className="text-sm text-gray-600 mb-1">{doctor.specialization}</p>
-              <p className="text-sm text-gray-600 mb-1">Experience: {doctor.experience}</p>
-              <p className="text-sm text-gray-600 text-center">{doctor.biography}</p>
-            </div>
+              {spec}
+            </span>
           ))}
         </div>
       </div>
     </div>
-  );
+
+{/* Doctors Section */}
+<h2 className="text-2xl font-bold text-gray-900 mb-6">Doctors</h2>
+
+<div className="flex flex-col gap-6">
+  {hospital.doctors.map((doctor) => (
+    <div
+      key={doctor.id}
+      className="bg-white shadow-md rounded-2xl p-6 border border-gray-100 flex flex-col sm:flex-row items-center sm:items-start justify-between hover:shadow-lg transition"
+    >
+      {/* LEFT SIDE: Buttons */}
+      <div className="flex flex-col gap-3 w-full sm:w-40 mb-4 sm:mb-0">
+        <button
+          onClick={() => handleBookAppointment(doctor.id)}
+          className="border border-purple-400 text-purple-600 rounded-full py-2 w-full hover:bg-purple-50 transition"
+        >
+          Book Appointment
+        </button>
+      </div>
+
+      {/* MIDDLE SECTION */}
+      <div className="flex-1 px-4">
+        <div className="flex gap-6 text-sm text-gray-600 mb-2 border-b pb-2">
+          <span className="font-semibold text-purple-600 border-b-2 border-purple-400 pb-1">
+            Info
+          </span>
+        </div>
+
+        <p className="text-gray-700 text-sm mb-1">Day time OPD</p>
+        <p className="text-gray-800 font-medium mb-4">MON - SAT • 09:00 AM - 04:00 PM</p>
+
+        <p className="text-gray-900 font-semibold text-lg mb-1">{doctor.name}</p>
+        <p className="text-gray-700 text-sm mb-1">{doctor.qualification}</p>
+        <p className="text-gray-800 text-sm font-medium mb-2">{doctor.specialization}</p>
+
+        <p className="text-gray-600 text-sm line-clamp-3 mb-3">{doctor.biography}</p>
+
+        <div className="flex items-center gap-2 text-sm text-gray-600">
+          <span className="text-red-500 text-xl">📍</span>
+          <span>{hospital.city}</span>
+          <span className="ml-4">Exp {doctor.experience}</span>
+        </div>
+      </div>
+
+      {/* RIGHT SIDE: Avatar */}
+      <div className="flex-shrink-0">
+        <img
+          src={doctor.imageUrl || defaultDoctorImage}
+          alt={doctor.name}
+          className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover shadow-md border"
+        />
+      </div>
+    </div>
+  ))}
+</div>
+
+
+  </div>
+);
+
 };
 
 export default HospitalProfile;
